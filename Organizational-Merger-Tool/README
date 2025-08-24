@@ -1,0 +1,177 @@
+# DAO Merger Protocol
+A comprehensive smart contract protocol built on Stacks blockchain that enables secure and democratic mergers between Decentralized Autonomous Organizations (DAOs) through governance voting, asset consolidation, and automated execution.
+
+##  Overview
+The DAO Merger Protocol facilitates the complete merger lifecycle from proposal creation to final execution with proper quorum validation and member consensus. This smart contract provides a trustless and transparent framework for organizations to combine their resources, governance structures, and member bases.
+
+##  Key Features
+- **Multi-DAO Registration System**: Comprehensive registration and management of multiple DAOs
+- **Democratic Voting Mechanism**: Weighted voting power system ensuring fair representation
+- **Automated Asset Consolidation**: Seamless treasury and resource management during mergers
+- **Secure Proposal Lifecycle**: Time-bound voting periods with proper validation
+- **Emergency Pause Functionality**: Administrative controls for contract security
+- **Comprehensive Audit Trail**: Complete state management and transaction history
+- **Quorum Validation**: 51% minimum participation requirement for valid proposals
+- **Member Access Control**: Role-based permissions and authorization
+
+##  Contract Structure
+### Core Components
+#### Data Maps
+- `registered-dao-entities-directory`: Complete DAO registry with metadata and operational status
+- `active-merger-proposals-registry`: Detailed tracking of all merger proposals
+- `member-voting-records-history`: Individual member voting records and decisions
+- `dao-membership-registry-directory`: DAO membership and voting power allocation
+- `consolidated-merger-assets-registry`: Post-merger asset consolidation records
+
+#### Constants
+- **Voting Duration**: 1-7 days (144-1008 blocks)
+- **Quorum Requirement**: 51% minimum participation
+- **Treasury Limit**: Maximum 1,000,000,000,000 units
+- **Voting Power Limit**: Maximum 1,000,000 units per member
+
+##  Installation & Deployment
+### Prerequisites
+- Stacks blockchain node or testnet access
+- Clarity CLI tools
+- Valid Stacks wallet for deployment
+
+### Deployment Steps
+
+1. **Clone the Repository**
+   ```bash
+   git clone <repository-url>
+   cd dao-merger-protocol
+   ```
+
+2. **Deploy to Stacks Testnet**
+   ```bash
+   clarinet deploy --testnet
+   ```
+
+3. **Deploy to Mainnet**
+   ```bash
+   clarinet deploy --mainnet
+   ```
+
+##  Usage Guide
+### 1. DAO Registration
+
+Register a new DAO entity in the protocol:
+
+```clarity
+(contract-call? .dao-merger-protocol register-new-dao-entity-with-details
+  "YourDAOName"
+  'SP123...TOKEN-CONTRACT  ;; Governance token contract
+  u1000000                 ;; Initial treasury balance
+)
+```
+
+### 2. Add Members to DAO
+
+Add members with voting power allocation:
+
+```clarity
+(contract-call? .dao-merger-protocol add-member-to-dao-with-voting-power
+  u1                       ;; DAO identifier
+  'SP456...MEMBER-ADDRESS  ;; Member principal
+  u1000                    ;; Voting power allocation
+)
+```
+
+### 3. Create Merger Proposal
+
+Initiate a merger proposal between two DAOs:
+
+```clarity
+(contract-call? .dao-merger-protocol create-merger-proposal-between-daos
+  u1                       ;; Source DAO ID
+  u2                       ;; Target DAO ID
+  "MergedDAOName"          ;; New organization name
+  u432                     ;; Voting duration (3 days in blocks)
+)
+```
+
+### 4. Vote on Proposals
+
+Submit votes on active merger proposals:
+
+```clarity
+(contract-call? .dao-merger-protocol submit-merger-vote-with-decision
+  u1                       ;; Proposal ID
+  true                     ;; Vote decision (true=yes, false=no)
+)
+```
+
+### 5. Execute Approved Mergers
+
+Execute successfully approved merger proposals:
+
+```clarity
+(contract-call? .dao-merger-protocol execute-approved-merger-proposal
+  u1                       ;; Proposal ID
+)
+```
+
+##  Read-Only Functions
+### Query DAO Information
+```clarity
+(contract-call? .dao-merger-protocol get-dao-registration-information-by-identifier u1)
+```
+
+### Check Proposal Status
+```clarity
+(contract-call? .dao-merger-protocol analyze-proposal-outcome-determination u1)
+```
+
+### View Protocol Statistics
+```clarity
+(contract-call? .dao-merger-protocol get-protocol-comprehensive-statistics)
+```
+
+### Validate Voting Period
+```clarity
+(contract-call? .dao-merger-protocol validate-proposal-voting-period-status u1)
+```
+
+##  Security Features
+### Access Controls
+- **Contract Administrator**: Emergency pause/unpause functionality
+- **DAO Members**: Voting rights and proposal creation
+- **Self-Management**: Members can deactivate their own membership
+
+### Validation Checks
+- Duplicate vote prevention
+- Voting period enforcement
+- Quorum requirement validation
+- Treasury balance limits
+- Member authorization verification
+
+### Emergency Controls
+```clarity
+;; Pause protocol (admin only)
+(contract-call? .dao-merger-protocol activate-emergency-pause-protocol)
+
+;; Resume protocol (admin only)
+(contract-call? .dao-merger-protocol deactivate-emergency-pause-protocol)
+```
+
+##  Error Codes
+
+| Code | Constant | Description |
+|------|----------|-------------|
+| 100 | ERR-UNAUTHORIZED-ACCESS | Insufficient permissions for action |
+| 101 | ERR-INVALID-PROPOSAL-DATA | Invalid or malformed proposal data |
+| 102 | ERR-VOTING-PERIOD-EXPIRED | Voting period has ended |
+| 103 | ERR-VOTING-STILL-ACTIVE | Voting period still in progress |
+| 104 | ERR-DUPLICATE-VOTE-ATTEMPT | Member already voted on proposal |
+| 105 | ERR-MERGER-NOT-APPROVED | Proposal didn't meet approval criteria |
+| 106 | ERR-MERGER-ALREADY-EXECUTED | Proposal already executed |
+| 107 | ERR-INSUFFICIENT-VOTE-COUNT | Not enough votes cast |
+| 108 | ERR-INVALID-DAO-REFERENCE | DAO doesn't exist |
+| 109 | ERR-MERGER-PROPOSAL-EXISTS | Proposal already exists |
+| 110 | ERR-INVALID-VOTING-DURATION | Invalid voting time period |
+| 111 | ERR-CONTRACT-PAUSED-STATE | Contract is paused |
+| 112 | ERR-EMPTY-DAO-NAME | DAO name cannot be empty |
+| 113 | ERR-ZERO-VOTING-POWER | Voting power must be greater than zero |
+| 114 | ERR-IDENTICAL-DAO-MERGER | Cannot merge DAO with itself |
+| 115 | ERR-INACTIVE-DAO-STATE | DAO is not operational |
